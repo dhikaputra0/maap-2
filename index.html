@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maafin Aku Ya? ❤️</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="bg-hearts" id="bgHearts"></div>
+    
+    <!-- Music Control -->
+    <button id="musicToggle" class="music-btn">🎵 Play Music</button>
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-piano-reflections-22.mp3" type="audio/mp3">
+        <!-- Fallback or use a reliable free URL -->
+    </audio>
+
+    <main class="container">
+        
+        <!-- STEP 0: Landing -->
+        <section id="landing" class="screen active">
+            <div class="content t-center">
+                <h1 class="animate-pulse">Hai, Cantik... ❤️</h1>
+                <p>Aku punya sesuatu buat kamu.</p>
+                <button class="btn-primary" onclick="nextStep('letter')">Buka ❤️</button>
+            </div>
+        </section>
+
+        <!-- STEP 1: Surat Cinta (Typewriter) -->
+        <section id="letter" class="screen hidden">
+            <div class="card glass">
+                <div class="typewriter" id="typewriterText"></div>
+                <button class="btn-primary hidden" id="letterNextBtn" onclick="nextStep('quiz')">Lanjut ✨</button>
+            </div>
+        </section>
+
+        <!-- STEP 2: Quiz Kenangan -->
+        <section id="quiz" class="screen hidden">
+            <div class="card glass">
+                <h2>Kuis Kenangan 💭</h2>
+                <div id="quizContainer">
+                    <!-- JS will inject questions here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 3: WhatsApp Chat Sim -->
+        <section id="whatsapp-sim" class="screen hidden">
+            <div class="phone-frame">
+                <div class="chat-header">
+                    <div class="avatar">❤️</div>
+                    <div class="name">Sayangku</div>
+                </div>
+                <div class="chat-body" id="chatBody">
+                    <!-- Chat messages go here -->
+                </div>
+                <div class="chat-options" id="chatOptions">
+                    <!-- Options go here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 4: Heart Puzzle -->
+        <section id="puzzle" class="screen hidden">
+            <div class="card glass">
+                <h2>Susun Hatiku Kembali 🧩</h2>
+                <p>Klik potongan untuk memutar/menyusunnya!</p>
+                <div class="puzzle-grid" id="puzzleGrid"></div>
+                <button class="btn-primary hidden" id="puzzleNextBtn" onclick="nextStep('mood-slider')">Selesai ❤️</button>
+            </div>
+        </section>
+
+        <!-- STEP 5: Slider & Truth -->
+        <section id="mood-slider" class="screen hidden">
+            <div class="card glass">
+                <h2>Seberapa Sayang? 🥺</h2>
+                <p>Coba geser ke kanan kalau sayang banget!</p>
+                <input type="range" min="1" max="100" value="50" class="heart-slider" id="loveSlider">
+                <p id="sliderText" class="slider-text">Geser dong...</p>
+                
+                <div class="mt-20">
+                     <h3>Truth or Love?</h3>
+                     <p id="truthQuestion">Pilih satu kartu!</p>
+                     <div class="cards-row">
+                         <div class="mini-card" onclick="revealTruth(this)">?</div>
+                         <div class="mini-card" onclick="revealTruth(this)">?</div>
+                         <div class="mini-card" onclick="revealTruth(this)">?</div>
+                     </div>
+                </div>
+                <button class="btn-primary" id="finalNextBtn" onclick="calculateEnding()">Lihat Hasil ❤️</button>
+            </div>
+        </section>
+
+        <!-- STEP 6: Ending (Branching) -->
+        <section id="ending" class="screen hidden">
+            <div class="card glass t-center">
+                <h1 id="endingTitle">Maafin Aku Ya?</h1>
+                <p id="endingMessage">...</p>
+                <div class="actions">
+                    <button class="btn-primary" onclick="restart()">Main Lagi 🔄</button>
+                    <a href="https://wa.me/081927266772?text=Aku%20udah%20maafin%20kok%20hehe%20❤️" class="btn-whatsapp">Chat Aku (Real) 💬</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
